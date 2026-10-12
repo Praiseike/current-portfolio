@@ -1,120 +1,96 @@
 import React, { Component } from "react";
-import { Fade, Slide } from "react-reveal";
 
 class Contact extends Component {
-  render() {
-    if (!this.props.data) return null;
+  constructor(props) {
+    super(props);
+    this.state = { name: "", email: "", subject: "", message: "", sent: false };
+  }
 
-    const name = this.props.data.name;
-    const street = this.props.data.address.street;
-    const city = this.props.data.address.city;
-    const state = this.props.data.address.state;
-    const zip = this.props.data.address.zip;
-    const phone = this.props.data.phone;
-    // const message = this.props.data.contactmessage;
+  handleSubmit = (e) => {
+    e.preventDefault();
+    const { name, email, subject, message } = this.state;
+    const to = (this.props.data && this.props.data.email) || "praiseike@gmail.com";
+    const href =
+      `mailto:${to}?subject=${encodeURIComponent(subject || `Project inquiry from ${name}`)}` +
+      `&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
+    window.location.href = href;
+    this.setState({ sent: true });
+  };
+
+  render() {
+    const data = this.props.data;
+    if (!data) return null;
+
+    const email = data.email;
+    const socials = data.social || [];
 
     return (
-      <section id="contact">
-        <Fade bottom duration={1000}>
-          <div className="row section-head">
-            <div className="">
-              <h2 style={{color: 'white'}}>
-                contact me
-              </h2>
-            </div>
-          </div>
-        </Fade>
-
-        <div className="row">
-          <Slide left duration={1000}>
-            <div className="eight columns">
-              <form action="" method="post" id="contactForm" name="contactForm">
-                <fieldset>
-                  <div>
-                    <label htmlFor="contactName">
-                      Name <span className="required">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactName"
-                      name="contactName"
-                      onChange={this.handleChange}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contactEmail">
-                      Email <span className="required">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactEmail"
-                      name="contactEmail"
-                      onChange={this.handleChange}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contactSubject">Subject</label>
-                    <input
-                      type="text"
-                      defaultValue=""
-                      size="35"
-                      id="contactSubject"
-                      name="contactSubject"
-                      onChange={this.handleChange}
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contactMessage">
-                      Message <span className="required">*</span>
-                    </label>
-                    <textarea
-                      cols="50"
-                      rows="15"
-                      id="contactMessage"
-                      name="contactMessage"
-                    ></textarea>
-                  </div>
-
-                  <div>
-                    <button className="submit">Submit</button>
-                    <span id="image-loader">
-                      <img alt="" src="images/loader.gif" />
-                    </span>
-                  </div>
-                </fieldset>
-              </form>
-
-              <div id="message-warning"> Error boy</div>
-              <div id="message-success">
-                <i className="fa fa-check"></i>Your message was sent, thank you!
-                <br />
-              </div>
-            </div>
-          </Slide>
-
-          <Slide right duration={1000}>
-            <aside className="four columns footer-widgets">
-              <div className="widget widget_contact">
-                <h4>Address and Phone</h4>
-                <p className="address">
-                  {name}
-                  <br />
-                  {street} <br />
-                  {city}, {state} {zip}
-                  <br />
-                  <span>{phone}</span>
+      <section id="contact" className="contact-section">
+        <div className="wrap reveal">
+          <span className="eyebrow">Contact</span>
+            <h2 className="h2">Let's build something <em>worth launching.</em></h2>
+            <div className="contact-grid">
+              <div className="contact-info">
+                <h3>Have a role or project in mind? <em>My inbox is open.</em></h3>
+                <p>
+                  {data.contactmessage || "I typically respond within 24 hours. Serious inquiries only — I take on a small number of projects to guarantee quality."}
                 </p>
+                <a className="big-mail" href={`mailto:${email}`}>{email}</a>
+                <p style={{ margin: "0 0 6px" }}>{data.phone} · {(data.address || {}).city}, {(data.address || {}).state}</p>
+                <div className="social-row">
+                  {socials.map((s) => (
+                    <a key={s.name} href={s.url} target="_blank" rel="noreferrer" title={s.name}>
+                      <i className={s.className}></i>
+                    </a>
+                  ))}
+                </div>
               </div>
-
-            </aside>
-          </Slide>
+              <form className="form-card" onSubmit={this.handleSubmit}>
+                <div className="form-2col">
+                  <div className="field">
+                    <label htmlFor="contactName">Name *</label>
+                    <input
+                      id="contactName" type="text" required placeholder="Jane Cooper"
+                      value={this.state.name}
+                      onChange={(e) => this.setState({ name: e.target.value })}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contactEmail">Email *</label>
+                    <input
+                      id="contactEmail" type="email" required placeholder="jane@company.com"
+                      value={this.state.email}
+                      onChange={(e) => this.setState({ email: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <div className="field">
+                  <label htmlFor="contactSubject">Subject</label>
+                  <input
+                    id="contactSubject" type="text" placeholder="Booking platform / Full-time role / …"
+                    value={this.state.subject}
+                    onChange={(e) => this.setState({ subject: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contactMessage">Message *</label>
+                  <textarea
+                    id="contactMessage" required placeholder="Tell me about your timeline, budget, and goals…"
+                    value={this.state.message}
+                    onChange={(e) => this.setState({ message: e.target.value })}
+                  />
+                </div>
+                <button type="submit" className="btn btn-gold" style={{ width: "100%", justifyContent: "center" }}>
+                  Send Message <i className="fa fa-paper-plane"></i>
+                </button>
+                {this.state.sent && (
+                  <p className="form-note">✓ Opening your email client — or reach me directly at {email}.</p>
+                )}
+                {!this.state.sent && (
+                  <p className="form-note">Prefer email? Write directly — no forms, no waiting.</p>
+                )}
+              </form>
+            </div>
         </div>
       </section>
     );

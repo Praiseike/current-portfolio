@@ -1,108 +1,61 @@
-
 import React, { Component } from "react";
-import Slide from "react-reveal";
 
 class Resume extends Component {
-  getRandomColor() {
-    let letters = "0123456789ABCDEF";
-    let color = "#";
-    for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-  }
-
   render() {
-    if (!this.props.data) return null;
+    const data = this.props.data;
+    if (!data) return null;
 
-    const skillmessage = this.props.data.skillmessage;
-    // const education = this.props.data.education.map(function (education) {
-    //   return (
-    //     <div key={education.school}>
-    //       <h3>{education.school}</h3>
-    //       <p className="info">
-    //         {education.degree} <span>&bull;</span>
-    //         <em className="date">{education.graduated}</em>
-    //       </p>
-    //       <p>{education.description}</p>
-    //     </div>
-    //   );
-    // });
-
-    const work = this.props.data.work.map(function (work) {
-      return (
-        <div key={work.company}>
-          <h3>{work.company}</h3>
-          <p className="info">
-            {work.title}
-            <span>&bull;</span> <em className="date">{work.years}</em>
-          </p>
-          <p>{work.description}</p>
+    const work = (data.work || []).map((job) => (
+      <div className="job" key={job.company}>
+        <div className="job-top">
+          <div>
+            <h3>{job.company}</h3>
+            <div className="role">{job.title}</div>
+          </div>
+          <time>{job.years}</time>
         </div>
-      );
-    });
+        <p>{job.description}</p>
+      </div>
+    ));
 
-    const skills = this.props.data.skills.map((skills) => {
-      const backgroundColor = this.getRandomColor();
-      const className = "bar-expand " + skills.name.toLowerCase();
-      const width = skills.level;
+    const skills = (data.skills || []).map((s) => (
+      <div className="skill" key={s.name}>
+        <div className="skill-head">
+          <span>{s.name}</span>
+          <span>{s.level}</span>
+        </div>
+        <div className="bar">
+          <i style={{ width: s.level }}></i>
+        </div>
+      </div>
+    ));
 
-      return (
-        <li key={skills.name}>
-          <span style={{ width, backgroundColor }} className={className}></span>
-          <em>{skills.name}</em>
-        </li>
-      );
-    });
+    const education = (data.education || []).map((e) => (
+      <div key={e.school}>
+        <h4>{e.school}</h4>
+        <small>{e.degree} · {e.graduated}</small>
+        <p>{e.description}</p>
+      </div>
+    ));
 
     return (
-      <section id="resume">
-
-        {/* <Slide left duration={1300}>
-          <div className="row education">
-            <div className="three columns header-col">
-              <h1>
-                <span>Education</span>
-              </h1>
-            </div>
-
-            <div className="nine columns main-col">
-              <div className="row item">
-                <div className="twelve columns">{education}</div>
+      <section id="resume" className="exp-section">
+        <div className="wrap reveal">
+          <span className="eyebrow">Experience</span>
+            <h2 className="h2">Where I've delivered <em>real outcomes.</em></h2>
+            <p className="lead">{data.skillmessage}</p>
+            <div className="two-col">
+              <div>
+                <div className="timeline">{work}</div>
+                {education.length > 0 && <div className="edu">{education}</div>}
               </div>
+              <aside className="skills-panel">
+                <h3>Core stack</h3>
+                <p>What I reach for in production — and how deep it goes.</p>
+                {skills}
+              </aside>
             </div>
-          </div>
-        </Slide> */}
-
-        <Slide left duration={1300}>
-          <div className="row work">
-            <div className="three columns header-col">
-              <h1>
-                <span>Work</span>
-              </h1>
-            </div>
-
-            <div className="nine columns main-col">{work}</div>
-          </div>
-        </Slide>
-
-        <Slide left duration={1300}>
-          <div className="row skill">
-            <div className="three columns header-col">
-              <h1>
-                <span>Skills</span>
-              </h1>
-            </div>
-
-            <div className="nine columns main-col">
-              <p>{skillmessage}</p>
-
-              <div className="bars">
-                <ul className="skills">{skills}</ul>
-              </div>
-            </div>
-          </div>
-        </Slide>
+        </div>
       </section>
     );
   }

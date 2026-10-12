@@ -1,164 +1,151 @@
 {
   "main": {
-    "name":"Full-Stack Developer",
-    "description":"Hello, I'm Ibangha Ike, a Full Stack Alchemist: Building Tomorrow's Digital Landscape with Precision and Innovation",
-    "image":"profile.png",
-    "bio":"Hello! I'm Ibangha Ike, a dedicated and creative Full Stack Developer on a mission to bring ideas to life through elegant and efficient code. With a foundation in React, TailwindCSS, PHP/Laravel, NodeJS/Express, and a flair for design, I thrive in turning concepts into seamless digital experiences. Let's build something extraordinary together!",
-    "contactmessage":"Here is where you should write your message to readers to have them get in contact with you.",
+    "name": "Ibangha Ike",
+    "occupation": "Senior Full-Stack Developer",
+    "description": "Senior Full-Stack Developer crafting high-performance web platforms, booking engines & scalable APIs",
+    "image": "profile.png",
+    "bio": "I'm Ibangha Ike, a Senior Full-Stack Developer with 5+ years building production systems that handle real money, real bookings, and real users. I specialize in React, Laravel/PHP, Node.js, and cloud infrastructure (AWS, Azure, GCP) — from luxury hotel booking engines like Cogaps Hotel to fintech dashboards, e-commerce, and security platforms. I don't just write code; I ship reliable, revenue-driving products.",
+    "contactmessage": "Have a project, role, or idea that needs senior-level execution? My inbox is open. I typically respond within 24 hours.",
     "email": "praiseike@gmail.com",
     "phone": "+234 803 233 4874",
-    "github":"https://github.com/praiseike",
-    "project":"https://github.com/praiseike",
-    "address":{
-      "street":"Nwaniba rd, uyo",
-      "city":"Uyo",
-      "state":"Akwa Ibom",
+    "github": "https://github.com/praiseike",
+    "project": "https://github.com/praiseike",
+    "address": {
+      "street": "Nwaniba Rd, Uyo",
+      "city": "Uyo",
+      "state": "Akwa Ibom",
       "zip": "520101"
     },
     "website": "https://ibangha-ike.netlify.app",
-    "resumedownload":"https://rxresu.me/praiseike123/praise-ike",
-    "social":[
+    "resumedownload": "https://rxresu.me/praiseike123/praise-ike",
+    "social": [
       {
-        "name":"github",
-        "url":"https://github.com/praiseike",
-        "className":"fa fa-github"
+        "name": "github",
+        "url": "https://github.com/praiseike",
+        "className": "fa fa-github"
       },
       {
-        "name":"Stack Overflow",
-        "url":"https://stackoverflow.com/users/12638319/praise-ike",
-        "className":"fa fa-stack-overflow"
+        "name": "Stack Overflow",
+        "url": "https://stackoverflow.com/users/12638319/praise-ike",
+        "className": "fa fa-stack-overflow"
       },
       {
-        "name":"twitter",
-        "url":"http://twitter.com/praise89897389",
-        "className":"fa fa-twitter"
+        "name": "twitter",
+        "url": "http://twitter.com/praise89897389",
+        "className": "fa fa-twitter"
+      },
+      {
+        "name": "linkedin",
+        "url": "https://www.linkedin.com/in/praise-ike",
+        "className": "fa fa-linkedin"
       }
     ]
   },
-  "resume":{
-    "skillmessage":"Here are some of the skills I have aquired throughout my development career.",
-    "education":[
+  "resume": {
+    "skillmessage": "Battle-tested across the full stack — from pixel-perfect front-ends to hardened back-ends and cloud infrastructure.",
+    "education": [
       {
-        "school":"University of Uyo",
-        "degree":"Computer Enginering",
-        "graduated":"Sept. 2018 - 2024",
-        "description":"Throughout my academic journey in Computer Engineering at the University of Uyo, I've gained a comprehensive understanding of both hardware and software aspects of computing. I've delved into subjects like digital logic design, computer architecture, algorithms, data structures, and operating systems, equipping me with the knowledge to analyze and design complex systems."
+        "school": "University of Uyo",
+        "degree": "B.Eng, Computer Engineering",
+        "graduated": "Sept 2018 — 2024",
+        "description": "Deep foundation in systems design, algorithms, data structures, operating systems, and computer architecture. Trained to think in systems, not just syntax."
       }
     ],
-    "work":[
+    "work": [
       {
-        "company":"Guardup NG",
-        "title":"Snr Backend Developer",
-        "years":"July 2024 - November 2024",
-        "description":"As a Backend Developer at GuardUp, a leading Nigerian security company, I developed and maintained secure, scalable web applications using Laravel. I collaborated with teams to deliver user-friendly solutions, managed databases, integrated APIs, and optimized performance. My work enhanced GuardUp’s digital infrastructure, supporting its mission to provide innovative security services."
+        "company": "Cogaps Hotel — Booking Platform",
+        "title": "Full-Stack Developer · Contract",
+        "years": "2025 — Present",
+        "description": "Designed and built the end-to-end hotel booking engine at cogapshotel.com: room inventory, live availability search, reservations, payments, admin dashboard, and concierge workflows. Luxury-grade UI with a robust Laravel back-end serving real guests and real revenue."
       },
       {
-        "company":"SOFROSYN LLC",
-        "title":"Front-End Developer",
-        "years":"September 2023 - Januaray 2024",
-        "description":"At Sofrosyn, I developed reliable and responsive company dashboard application using React, from design to implementation."
+        "company": "GuardUp NG",
+        "title": "Senior Backend Developer",
+        "years": "Jul 2024 — Nov 2024",
+        "description": "Led backend development for a national security platform. Built secure, scalable Laravel APIs, hardened auth, optimized MySQL queries, and integrated third-party services — strengthening the digital backbone behind GuardUp's field operations."
       },
       {
-        "company":"Praxeum AI",
-        "title":"Front-End Developer ",
-        "years":"May 2023 - November 2023",
-        "description":"At Praxeum AI, I played a key role in developing responsive, scalable, and performance-optimized client-side applications. My focus was on meeting the organization's business needs through effective application design and implementation."
+        "company": "SOFROSYN LLC",
+        "title": "Front-End Developer",
+        "years": "Sep 2023 — Jan 2024",
+        "description": "Built a responsive company analytics dashboard in React from Figma to production. Component architecture, state management, and API integration with a focus on speed and usability."
+      },
+      {
+        "company": "Praxeum AI",
+        "title": "Front-End Developer",
+        "years": "May 2023 — Nov 2023",
+        "description": "Developed responsive, performance-optimized client applications for AI-driven products. Shipped reusable UI systems and cut load times through code-splitting and smart data fetching."
       }
     ],
-    "skills":[
-      {
-        "name": "AWS",
-        "level": "100%"
-      },
-      {
-        "name": "Azure",
-        "level": "100%"
-      },
-      {
-        "name": "Google Cloud Platform (GCP)",
-        "level": "100%"
-      },
-      {
-        "name": "System Design & Implementation",
-        "level": "100"
-      },
-      {
-        "name":"PHP/Laravel",
-        "level":"100%"
-      },
-      {
-        "name":"NodeJS/Express",
-        "level":"100%"
-      },
-      {
-        "name":"Python",
-        "level":"60%"
-      },
-      {
-        "name":"ReactJs",
-        "level":"80%"
-      },
-      {
-        "name":"CSS",
-        "level":"100%"
-      },
-      {
-        "name":"PHP",
-        "level":"100%"
-      },
-      {
-        "name":"TailwindCSS",
-        "level":"90%"
-      },
-      {
-        "name":"Javascript",
-        "level":"90%"
-      }
+    "skills": [
+      { "name": "React / Next.js", "level": "92%" },
+      { "name": "Laravel / PHP", "level": "95%" },
+      { "name": "Node.js / Express", "level": "90%" },
+      { "name": "JavaScript / TypeScript", "level": "90%" },
+      { "name": "TailwindCSS / CSS", "level": "94%" },
+      { "name": "MySQL / PostgreSQL", "level": "88%" },
+      { "name": "AWS / GCP / Azure", "level": "82%" },
+      { "name": "System Design & APIs", "level": "88%" },
+      { "name": "Python", "level": "70%" }
     ]
   },
-  "portfolio":{
+  "portfolio": {
     "projects": [
       {
-        "title":"GuardUp NG",
-        "category":"Security",
-        "image":"09.png",
-        "url":"https://guardup.ng"
+        "title": "Cogaps Hotel",
+        "category": "Hospitality · Booking Engine · Featured",
+        "image": "10.png",
+        "url": "https://cogapshotel.com",
+        "description": "Luxury hotel booking platform — live availability, reservations, payments, admin suite. Laravel + React.",
+        "tech": ["Laravel", "React", "MySQL", "Payments"]
       },
       {
-        "title":"Gym Project",
-        "category":"Fitness",
-        "image":"01.png",
-        "url":"https://teal-cannoli-6e95bf.netlify.app/"
+        "title": "GuardUp NG",
+        "category": "Security Platform",
+        "image": "09.png",
+        "url": "https://guardup.ng",
+        "description": "Secure, scalable web platform for a national security company. APIs, dashboards, hardened auth.",
+        "tech": ["Laravel", "React", "REST API"]
       },
       {
-        "title":"Phone Store",
-        "category":"Gadgets",
-        "image":"04.png",
-        "url":"https://phone-store-e67e.onrender.com"
+        "title": "Digi Essentials",
+        "category": "Agency Platform",
+        "image": "02.png",
+        "url": "https://digi-essentials.com/",
+        "description": "Full agency site with CMS-driven content, lead capture, and service showcase.",
+        "tech": ["React", "Laravel", "CMS"]
       },
       {
-        "title":"My Geaky Backend Info",
-        "category":"Tech",
-        "image":"08.png",
-        "url":"https://dev.digi-essentials.com"
+        "title": "PostNexus",
+        "category": "AI Social Automation · SaaS",
+        "image": "11.png",
+        "url": "https://postnexus.net",
+        "description": "AI social media automation — connect platforms once, auto-generate and schedule tailored tech posts on autopilot.",
+        "tech": ["React", "Node.js", "AI", "Scheduler"]
       },
       {
-        "title":"Format Store",
-        "category":"ECommerce",
-        "image":"03.png",
-        "url":"https://fmtstore.rf.gd"
+        "title": "Invoice Parse API",
+        "category": "API · Document Parsing",
+        "image": "12.png",
+        "url": "https://api.postnexus.net/invoice",
+        "description": "Invoice parser API — send a PDF or receipt photo, get vendor, date, total, currency and line items back in under 10 seconds.",
+        "tech": ["Node.js", "REST API", "OCR"]
       },
       {
-        "title":"Gallery",
-        "category":"Photos",
-        "image":"05.png",
-        "url":"#"
+        "title": "Phone Store",
+        "category": "E-Commerce",
+        "image": "04.png",
+        "url": "https://phone-store-e67e.onrender.com",
+        "description": "Gadget e-commerce with cart, checkout flow, and product management.",
+        "tech": ["Node.js", "Express", "React"]
       },
       {
-        "title":"Digi Essentials",
-        "category":"Agency",
-        "image":"02.png",
-        "url":"https://digi-essentials.com/"
+        "title": "FitLife Gym",
+        "category": "Fitness · Landing",
+        "image": "01.png",
+        "url": "https://teal-cannoli-6e95bf.netlify.app/",
+        "description": "High-converting gym landing experience with class schedules and signup flows.",
+        "tech": ["React", "TailwindCSS"]
       }
     ]
   }

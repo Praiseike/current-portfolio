@@ -1,48 +1,59 @@
 import React, { Component } from "react";
-import Fade from "react-reveal";
 
-let id = 0;
 class Portfolio extends Component {
   render() {
-    if (!this.props.data) return null;
+    const data = this.props.data;
+    if (!data) return null;
 
-    const projects = this.props.data.projects.map(function (projects) {
-      let projectImage = "images/portfolio/" + projects.image;
+    const projects = data.projects || [];
 
-      return (
-        <Fade up duration={1000} distance="80px">
-          <div key={id++} style={{color: "gray",marginTop:40}} className="">
-              <a key={id++}  style={{color: "gray"}} className="" href={projects.url} rel="noreferrer" target="_blank">
-                <div className="item-wrap">
-                  <img alt={projects.title} src={projectImage} />
-                  <div style={{ textAlign: "center" }}>{projects.title}</div>
-                </div>
-              </a>
-          </div>
-        </Fade>
-      );
-    });
-
-
-
-    /* 
-      react-images-viewer
-    
-    */
     return (
       <section id="portfolio">
-          <div className="row">
-            <div className="twelve columns collapsed">
-              <h1>Check Out Some of My Works.</h1>
-
-              <div
-                id="portfolio-wrapper"
-                className="bgrid-quarters s-bgrid-thirds cf"
-              >
-                {projects}
-              </div>
-            </div>
+        <div className="wrap reveal">
+          <span className="eyebrow">Selected work</span>
+            <h2 className="h2">Work that speaks in <em>revenue &amp; reliability.</em></h2>
+            <p className="lead">
+              A selection of live, production systems — from luxury hospitality booking
+              to security platforms and commerce. Every entry below is deployed and in use.
+            </p>
+          <div className="work-grid">
+            {projects.map((p, i) => {
+              const featured = i === 0;
+              return (
+                  <a
+                    key={p.title}
+                    href={p.url}
+                    target={p.url === "#" ? undefined : "_blank"}
+                    rel="noreferrer"
+                    className={`work-card ${featured ? "featured" : ""}`}
+                  >
+                    <div className="work-media">
+                      <img
+                        src={`images/portfolio/${p.image}`}
+                        alt={p.title}
+                        loading="lazy"
+                        onError={(e) => { e.target.style.display = "none"; }}
+                      />
+                      {featured && <span className="work-flag">★ Featured build</span>}
+                    </div>
+                    <div className="work-body">
+                      <span className="work-cat">{p.category}</span>
+                      <h3>{p.title}</h3>
+                      {p.description && <p>{p.description}</p>}
+                      {p.tech && (
+                        <div className="tech-row">
+                          {p.tech.map((t) => <span key={t}>{t}</span>)}
+                        </div>
+                      )}
+                      <span className="work-link">
+                        Visit live site <i className="fa fa-external-link"></i>
+                      </span>
+                    </div>
+                  </a>
+              );
+            })}
           </div>
+        </div>
       </section>
     );
   }

@@ -1,71 +1,70 @@
-import ParticlesBg from "particles-bg";
 import React, { Component } from "react";
-import Fade from "react-reveal";
 
 class About extends Component {
   render() {
-    if (!this.props.data) return null;
+    const data = this.props.data;
+    if (!data) return null;
 
-    const name = this.props.data.name;
-    const profilepic = "images/" + this.props.data.image;
-    // const bio = this.props.data.bio;
-    const street = this.props.data.address.street;
-    const city = this.props.data.address.city;
-    const state = this.props.data.address.state;
-    const zip = this.props.data.address.zip;
-    const phone = this.props.data.phone;
-    const email = this.props.data.email;
-    const resumeDownload = this.props.data.resumedownload;
+    const phone = data.phone;
+    const email = data.email;
+    const resumeDownload = data.resumedownload;
+    const addr = data.address || {};
+    const location = [addr.street, addr.city, addr.state].filter(Boolean).join(", ");
+
+    const values = [
+      { icon: "fa-bolt", title: "Revenue-focused", text: "I optimize for bookings, conversions, and uptime — not just clean code." },
+      { icon: "fa-shield", title: "Secure by default", text: "Hardened auth, validated inputs, safe payments. Production discipline." },
+      { icon: "fa-cloud", title: "Cloud-native", text: "AWS, Azure, and GCP deployments with CI/CD and real observability." },
+      { icon: "fa-diamond", title: "Premium finish", text: "Luxury-grade UI detail — spacing, typography, and motion done right." },
+    ];
 
     return (
       <section id="about">
-        <ParticlesBg type="cobweb" num={20} color="#515151"  bg={{
-          position: 'absolute',
-          height: '48rem'
-        }} />
-        <Fade duration={1000}>
-          <div className="row">
-            <div className="three columns">
-              <img
-                className="profile-pic"
-                src={profilepic}
-                alt="Nordic Giant Profile Pic"
-              />
-            </div>
-            <div className="nine columns main-col">
-              <h2>About Me</h2>
-
-              <p>
-                Hello! I'm <span style={{color:"#11ABB0"}}>Ibangha Ike</span>, a dedicated and creative Full Stack Developer on a mission to bring ideas to life through elegant and efficient code. With a foundation in <span style={{color:"#11ABB0"}}>React</span>, <span style={{color:"#11ABB0"}}>TailwindCSS</span>, <span style={{color:"#11ABB0"}}>PHP/Laravel</span>, <span style={{color:"#11ABB0"}}>NodeJS/Express</span>, and a flair for design, I thrive in turning concepts into seamless digital experiences. Let's build something extraordinary together!
-              </p>
-              <div className="row">
-                <div className="columns contact-details">
-                  <h2>Contact Details</h2>
-                  <p className="address">
-                    <span>{name}</span>
-                    <br />
-                    <span>
-                      {street}
-                      <br />
-                      {city} {state}, {zip}
-                    </span>
-                    <br />
-                    <span>{phone}</span>
-                    <br />
-                    <span>{email}</span>
-                  </p>
+        <div className="wrap reveal">
+          <span className="eyebrow">About</span>
+            <h2 className="h2">An engineer with <em>owner mentality.</em></h2>
+            <div className="about-grid">
+              <div className="about-card">
+                <h3>Contact &amp; credentials</h3>
+                <ul className="contact-list">
+                  <li><i className="fa fa-map-marker"></i><span>{location}</span></li>
+                  <li><i className="fa fa-phone"></i><a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></li>
+                  <li><i className="fa fa-envelope"></i><a href={`mailto:${email}`}>{email}</a></li>
+                  <li><i className="fa fa-github"></i><a href={data.github} target="_blank" rel="noreferrer">github.com/praiseike</a></li>
+                </ul>
+                <div style={{ marginTop: 22, display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  <a href={resumeDownload} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm">
+                    <i className="fa fa-download"></i> Résumé
+                  </a>
+                  <a href="#contact" className="btn btn-ghost btn-sm">Let's talk</a>
                 </div>
-                <div className="columns download">
-                  <p>
-                    <a href={resumeDownload} download className="button">
-                      <i className="fa fa-download"></i>Download Resume
-                    </a>
-                  </p>
+              </div>
+              <div className="about-copy">
+                <p>
+                  Hello — I'm <strong>Ibangha Ike</strong>. For the past 5+ years I've
+                  built and maintained systems people depend on: a{" "}
+                  <strong>luxury hotel booking engine (Cogaps Hotel)</strong>, a national{" "}
+                  <strong>security platform (GuardUp)</strong>, analytics dashboards,
+                  and e-commerce storefronts.
+                </p>
+                <p>
+                  My core stack is <strong>React, Laravel/PHP, and Node.js</strong> backed
+                  by MySQL/PostgreSQL and deployed on <strong>AWS, Azure, and GCP</strong>.
+                  Clients hire me when they need someone who can own a project end-to-end —
+                  architecture, API design, interface polish, deployment, and support.
+                </p>
+                <div className="value-grid">
+                  {values.map((v) => (
+                    <div className="value" key={v.title}>
+                      <i className={`fa ${v.icon}`}></i>
+                      <b>{v.title}</b>
+                      <p>{v.text}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
-        </Fade>
+        </div>
       </section>
     );
   }
