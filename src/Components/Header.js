@@ -85,10 +85,12 @@ class Header extends Component {
             <div className="hero-portrait">
                 <div className="reveal" style={{ position: "relative" }}>
                   <div className="portrait-glow"></div>
-                  <div className="portrait-frame portrait-mono">
-                    <span className="mono-ring">II</span>
-                    <b>Ibangha Ike</b>
-                    <small>Senior Full-Stack Developer · Uyo, NG</small>
+                  <div className="portrait-frame">
+                    <img src="images/profilepic.png" alt={name} />
+                    <div className="portrait-caption">
+                      <b>{name}</b>
+                      <small>Senior Full-Stack Developer · Uyo, NG</small>
+                    </div>
                   </div>
                   <div className="portrait-card">
                     <span className="tick"><i className="fa fa-check"></i></span>

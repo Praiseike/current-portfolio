@@ -3,7 +3,7 @@
     "name": "Ibangha Ike",
     "occupation": "Senior Full-Stack Developer",
     "description": "Senior Full-Stack Developer crafting high-performance web platforms, booking engines & scalable APIs",
-    "image": "profile.png",
+    "image": "profilepic.png",
     "bio": "I'm Ibangha Ike, a Senior Full-Stack Developer with 5+ years building production systems that handle real money, real bookings, and real users. I specialize in React, Laravel/PHP, Node.js, and cloud infrastructure (AWS, Azure, GCP) — from luxury hotel booking engines like Cogaps Hotel to fintech dashboards, e-commerce, and security platforms. I don't just write code; I ship reliable, revenue-driving products.",
     "contactmessage": "Have a project, role, or idea that needs senior-level execution? My inbox is open. I typically respond within 24 hours.",
     "email": "praiseike@gmail.com",
@@ -108,12 +108,12 @@
         "tech": ["Laravel", "React", "REST API"]
       },
       {
-        "title": "Digi Essentials",
-        "category": "Agency Platform",
-        "image": "02.png",
-        "url": "https://digi-essentials.com/",
-        "description": "Full agency site with CMS-driven content, lead capture, and service showcase.",
-        "tech": ["React", "Laravel", "CMS"]
+        "title": "GatePass",
+        "category": "Ticketing · Events · SaaS",
+        "image": "gatepass.png",
+        "url": "https://tickets.postnexus.net",
+        "description": "Event ticketing portal for Africa's biggest events — themed event pages, Paystack checkout, and QR pass scanning at the door.",
+        "tech": ["React", "NestJS", "Paystack", "QR"]
       },
       {
         "title": "PostNexus",
